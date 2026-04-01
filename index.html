@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ほどけるとき</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #faf7f4;
+  --bg2:      #f2ebe3;
+  --card:     #fff9f5;
+  --pri:      #c9956a;
+  --pri-l:    #e8cdb8;
+  --sec:      #a094b0;
+  --sec-l:    #d9d2e3;
+  --sage:     #8fa89b;
+  --sage-l:   #c8d8d3;
+  --tx:       #4e3d36;
+  --tx-m:     #7a6a62;
+  --tx-l:     #a89890;
+  --bdr:      #e5dcd4;
+  --shd:      rgba(78,61,54,.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--tx);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 300;
+  min-height: 100dvh;
+  max-width: 430px;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+.app { padding-bottom: 84px; }
+
+/* ── Header ── */
+.header {
+  padding: 28px 24px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+}
+.app-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--pri);
+  letter-spacing: .06em;
+}
+.streak-badge {
+  background: var(--bg2);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: var(--tx-m);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ── Navigation ── */
+.nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  background: var(--card);
+  border-top: 1px solid var(--bdr);
+  display: flex;
+  padding: 6px 0 env(safe-area-inset-bottom, 12px);
+  z-index: 100;
+}
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 4px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--tx-l);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 10px;
+  font-weight: 300;
+  transition: color .3s;
+}
+.nav-item.active { color: var(--pri); }
+.nav-item svg { width: 22px; height: 22px; transition: transform .3s; }
+.nav-item.active svg { transform: scale(1.1); }
+
+/* ── Screens ── */
+.screen { display: none; padding: 0 18px; animation: fadeUp .35s ease; }
+.screen.active { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 14px var(--shd);
+  border: 1px solid var(--bdr);
+}
+.card-sm { padding: 16px 20px; }
+
+/* ── Type ── */
+h2 { font-family: 'Noto Serif JP', serif; font-size: 21px; font-weight: 400; color: var(--tx); margin-bottom: 6px; letter-spacing: .03em; }
+h3 { font-family: 'Noto Serif JP', serif; font-size: 16px; font-weight: 400; color: var(--tx); margin-bottom: 6px; }
+p  { font-size: 13.5px; line-height: 1.85; color: var(--tx-m); }
+.label { font-size: 10.5px; color: var(--tx-l); letter-spacing: .09em; text-transform: uppercase; margin-bottom: 6px; }
+.sec-title { font-family: 'Noto Serif JP', serif; font-size: 15px; font-weight: 400; color: var(--tx); margin-bottom: 10px; }
+
+/* ══════════════════════════════
+   HOME
+══════════════════════════════ */
+.greeting-card {
+  background: linear-gradient(140deg, #f5ede3 0%, #e8dff4 55%, #dff0ea 100%);
+  border-radius: 24px;
+  padding: 30px 26px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.greeting-card::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 160px; height: 160px;
+  background: rgba(255,255,255,.25);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.greeting-time { font-size: 11px; color: var(--tx-l); letter-spacing: .12em; margin-bottom: 6px; }
+.greeting-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 21px; font-weight: 300;
+  color: var(--tx); line-height: 1.65;
+  margin-bottom: 18px;
+  white-space: pre-line;
+}
+.daily-word {
+  background: rgba(255,255,255,.65);
+  border-radius: 14px;
+  padding: 14px 16px;
+  backdrop-filter: blur(6px);
+}
+.daily-word-label { font-size: 10px; color: var(--tx-l); letter-spacing: .1em; margin-bottom: 5px; }
+.daily-word-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 14px; color: var(--tx);
+  line-height: 1.8; white-space: pre-line;
+}
+
+/* Quick grid */
+.quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.quick-card {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 18px 16px;
+  border: 1px solid var(--bdr);
+  cursor: pointer;
+  transition: all .25s;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.quick-card:active { transform: scale(.97); box-shadow: 0 4px 18px var(--shd); }
+.quick-icon { font-size: 26px; }
+.quick-title { font-family: 'Noto Serif JP', serif; font-size: 14px; color: var(--tx); }
+.quick-sub   { font-size: 11px; color: var(--tx-l); }
+
+/* Scene tabs */
+.scene-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+.scene-tab {
+  flex: 1; padding: 9px 6px;
+  border-radius: 12px;
+  border: 1px solid var(--bdr);
+  background: transparent;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 12px; color: var(--tx-m);
+  cursor: pointer; transition: all .25s;
+}
+.scene-tab.active { background: var(--pri); color: white; border-color: var(--pri); }
+.scene-content { display: none; }
+.scene-content.active { display: block; animation: fadeUp .3s ease; }
+.scene-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 11px 0; border-bottom: 1px solid var(--bdr);
+}
+.scene-item:last-child { border-bottom: none; }
+.scene-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pri-l); margin-top: 7px; flex-shrink: 0; }
+
+/* Streak dots */
+.streak-dots { display: flex; gap: 7px; justify-content: center; margin: 10px 0 6px; }
+.streak-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--bdr); }
+.streak-dot.on { background: var(--pri); }
+.streak-dot.today { background: var(--pri); box-shadow: 0 0 0 3px rgba(201,149,106,.25); }
+
+/* ══════════════════════════════
+   BREATHE
+══════════════════════════════ */
+.breathe-wrap {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 16px 0 28px;
+}
+.breathe-head { font-family: 'Noto Serif JP', serif; font-size: 17px; color: var(--tx-m); margin-bottom: 5px; }
+.breathe-sub  { font-size: 12.5px; color: var(--tx-l); margin-bottom: 30px; }
+
+/* Presets */
+.presets { display: flex; gap: 8px; width: 100%; margin-bottom: 34px; }
+.preset {
+  flex: 1; padding: 12px 6px;
+  border-radius: 14px; border: 1px solid var(--bdr);
+  background: var(--card);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 11px; color: var(--tx-m);
+  cursor: pointer; transition: all .25s; text-align: center;
+}
+.preset.active { border-color: var(--pri); color: var(--pri); background: #fdf0e8; }
+.preset-name { font-size: 12px; margin-bottom: 3px; font-weight: 400; }
+.preset-time { font-size: 10px; color: var(--tx-l); }
+
+/* Circle */
+.circle-wrap {
+  position: relative;
+  width: 230px; height: 230px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 36px;
+}
+.ring {
+  position: absolute; border-radius: 50%;
+  border: 1.5px solid var(--pri-l);
+  pointer-events: none;
+}
+.ring1 { width: 230px; height: 230px; opacity: .25; animation: pulse 6s ease-in-out infinite; }
+.ring2 { width: 185px; height: 185px; opacity: .4;  animation: pulse 4s ease-in-out infinite .8s; }
+@keyframes pulse {
+  0%,100% { transform: scale(1);    opacity: .3; }
+  50%      { transform: scale(1.05); opacity: .6; }
+}
+#breathe-circle {
+  width: 145px; height: 145px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #f0d7c4, #c9956a);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 6px 28px rgba(201,149,106,.35);
+  cursor: pointer;
+  transform: scale(1);
+  transition: transform 4s ease-in-out;
+}
+.breathe-phase { font-family: 'Noto Serif JP', serif; font-size: 15px; color: #fff5ee; letter-spacing: .08em; }
+.breathe-count-num { font-size: 30px; color: white; line-height: 1.1; font-weight: 300; }
+
+.breathe-instr  { font-family: 'Noto Serif JP', serif; font-size: 19px; color: var(--tx); height: 28px; margin-bottom: 8px; }
+.breathe-remain { font-size: 12px; color: var(--tx-l); margin-bottom: 28px; }
+
+.breathe-btn {
+  background: var(--pri); color: white;
+  border: none; border-radius: 50px;
+  padding: 15px 52px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 15px; font-weight: 300;
+  cursor: pointer; transition: all .25s;
+  letter-spacing: .1em;
+}
+.breathe-btn:active { background: #b8845a; transform: scale(.98); }
+.breathe-btn.stop { background: transparent; color: var(--tx-m); border: 1px solid var(--bdr); }
+
+/* ══════════════════════════════
+   AROMA
+══════════════════════════════ */
+.aroma-hero-label { text-align: center; font-size: 11px; color: var(--tx-l); letter-spacing: .1em; margin-bottom: 6px; }
+.aroma-hero-title { font-family: 'Noto Serif JP', serif; font-size: 19px; text-align: center; color: var(--tx); margin-bottom: 22px; }
+
+.aroma-list { display: flex; flex-direction: column; gap: 13px; margin-bottom: 16px; }
+.aroma-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid var(--bdr);
+  display: flex; gap: 14px; align-items: flex-start;
+  transition: all .25s; cursor: default;
+}
+.aroma-card:active { box-shadow: 0 4px 18px var(--shd); }
+.aroma-em { font-size: 38px; flex-shrink: 0; }
+.aroma-body {}
+.aroma-name    { font-family: 'Noto Serif JP', serif; font-size: 16px; color: var(--tx); margin-bottom: 2px; }
+.aroma-name-en { font-size: 10.5px; color: var(--tx-l); letter-spacing: .08em; margin-bottom: 8px; }
+.aroma-desc    { font-size: 13px; color: var(--tx-m); line-height: 1.75; margin-bottom: 9px; }
+.aroma-tags    { display: flex; gap: 6px; flex-wrap: wrap; }
+.aroma-tag     { background: var(--bg2); border-radius: 20px; padding: 3px 9px; font-size: 11px; color: var(--tx-m); }
+
+.how-card {
+  background: linear-gradient(130deg, #f7ede3, #eee8f5);
+  border-radius: 20px; padding: 20px;
+  margin-bottom: 14px;
+}
+.how-title { font-family: 'Noto Serif JP', serif; font-size: 14px; color: var(--tx); margin-bottom: 12px; }
+.how-steps { list-style: none; }
+.how-step  { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 13px; color: var(--tx-m); line-height: 1.7; }
+.step-num  {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: rgba(201,149,106,.18); color: var(--pri);
+  font-size: 11px; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px;
+}
+
+/* ══════════════════════════════
+   NOTE
+══════════════════════════════ */
+.note-intro { text-align: center; margin-bottom: 18px; }
+.feeling-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin-bottom: 18px; }
+.feeling-btn {
+  background: var(--card);
+  border: 1px solid var(--bdr);
+  border-radius: 14px;
+  padding: 15px 6px; cursor: pointer;
+  transition: all .25s; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+}
+.feeling-btn.on { border-color: var(--pri); background: #fdf0e8; }
+.feeling-em   { font-size: 26px; }
+.feeling-word { font-size: 11.5px; color: var(--tx-m); }
+
+.prompt-lbl { font-family: 'Noto Serif JP', serif; font-size: 14px; color: var(--tx); line-height: 1.7; margin-bottom: 10px; }
+textarea {
+  width: 100%; min-height: 100px;
+  background: var(--bg2); border: none; border-radius: 14px;
+  padding: 14px; font-family: 'Noto Sans JP', sans-serif;
+  font-size: 13.5px; color: var(--tx);
+  line-height: 1.8; resize: none; outline: none;
+  transition: all .25s;
+}
+textarea:focus { background: #ede7df; box-shadow: inset 0 0 0 1px var(--pri-l); }
+textarea::placeholder { color: var(--tx-l); }
+
+.save-btn {
+  width: 100%; background: var(--pri); color: white;
+  border: none; border-radius: 14px;
+  padding: 16px; font-family: 'Noto Sans JP', sans-serif;
+  font-size: 14px; font-weight: 300;
+  cursor: pointer; transition: all .25s;
+  letter-spacing: .08em; margin-top: 10px;
+}
+.save-btn:active { background: #b8845a; }
+
+.past-note {
+  background: var(--card);
+  border-radius: 14px; padding: 14px 16px;
+  margin-bottom: 9px; border: 1px solid var(--bdr);
+}
+.past-date { font-size: 11px; color: var(--tx-l); margin-bottom: 4px; }
+.past-em   { font-size: 20px; margin-bottom: 4px; }
+.past-text { font-size: 13px; color: var(--tx-m); line-height: 1.75; }
+
+/* ══════════════════════════════
+   CONCEPT (アプリ紹介)
+══════════════════════════════ */
+.concept-hero {
+  background: linear-gradient(150deg, #f5ede3 0%, #ede8f4 50%, #dff0ea 100%);
+  border-radius: 24px; padding: 36px 24px;
+  margin-bottom: 16px; text-align: center;
+}
+.concept-app-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 30px; font-weight: 300;
+  color: var(--tx); letter-spacing: .12em; margin-bottom: 8px;
+}
+.concept-tagline { font-size: 13px; color: var(--tx-m); line-height: 1.9; }
+.concept-tagline em { font-style: normal; color: var(--pri); font-family: 'Noto Serif JP', serif; }
+
+.concept-sec { margin-bottom: 14px; }
+.concept-sec-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 15px; color: var(--tx);
+  margin-bottom: 12px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--bdr);
+  display: flex; align-items: center; gap: 8px;
+}
+.concept-sec-num {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--pri-l); color: var(--pri);
+  font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+
+.feat-list { list-style: none; }
+.feat-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--bdr);
+}
+.feat-item:last-child { border-bottom: none; }
+.feat-icon { font-size: 18px; flex-shrink: 0; padding-top: 1px; }
+.feat-body {}
+.feat-title { font-size: 14px; color: var(--tx); margin-bottom: 2px; font-weight: 400; }
+.feat-text  { font-size: 12.5px; color: var(--tx-m); line-height: 1.7; }
+
+.flow-step {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 0;
+}
+.flow-num {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 1px solid var(--pri-l); color: var(--pri);
+  font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.flow-text { font-size: 13px; color: var(--tx-m); line-height: 1.7; }
+.flow-bold { color: var(--tx); font-weight: 400; }
+
+.diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.diff-col { border-radius: 14px; padding: 14px; }
+.diff-col.other { background: #f2f2f2; }
+.diff-col.ours  { background: linear-gradient(135deg, #fdf0e8, #ede8f4); }
+.diff-col-title { font-size: 10.5px; color: var(--tx-l); letter-spacing: .07em; margin-bottom: 8px; }
+.diff-item { font-size: 12px; color: var(--tx-m); padding: 3px 0; line-height: 1.5; }
+
+.mono-item {
+  background: var(--bg2); border-radius: 14px;
+  padding: 13px 15px; margin-bottom: 9px;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.mono-icon  { font-size: 19px; flex-shrink: 0; padding-top: 1px; }
+.mono-title { font-size: 13.5px; color: var(--tx); margin-bottom: 2px; font-weight: 400; }
+.mono-text  { font-size: 12.5px; color: var(--tx-m); line-height: 1.65; }
+
+/* ── Toast ── */
+.toast {
+  position: fixed; bottom: 96px;
+  left: 50%; transform: translateX(-50%);
+  background: var(--tx); color: white;
+  padding: 11px 22px; border-radius: 50px;
+  font-size: 13px; white-space: nowrap;
+  opacity: 0; transition: opacity .3s; z-index: 200;
+  pointer-events: none;
+}
+.toast.on { opacity: 1; }
+
+/* ── Completion overlay ── */
+.completion {
+  position: fixed; inset: 0;
+  max-width: 430px; left: 50%; transform: translateX(-50%);
+  background: rgba(250,247,244,.96);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 300; opacity: 0; pointer-events: none;
+  transition: opacity .5s;
+}
+.completion.on { opacity: 1; pointer-events: all; }
+.completion-em { font-size: 64px; margin-bottom: 22px; animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+.completion-title { font-family: 'Noto Serif JP', serif; font-size: 22px; color: var(--tx); margin-bottom: 10px; }
+.completion-sub   { font-size: 13.5px; color: var(--tx-l); margin-bottom: 40px; }
+.completion-close {
+  background: var(--pri); color: white;
+  border: none; border-radius: 50px;
+  padding: 13px 44px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 14px; cursor: pointer;
+}
+
+::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <span class="app-name">ほどけるとき</span>
+    <div class="streak-badge" id="streak-badge">🌿 <span id="streak-num">3</span>日目</div>
+  </header>
+
+  <!-- ══════════════ HOME ══════════════ -->
+  <section class="screen active" id="screen-home">
+
+    <div class="greeting-card">
+      <div class="greeting-time" id="g-time">夕方</div>
+      <div class="greeting-text" id="g-text">お疲れさまでした。
+少し、ほどいてみませんか。</div>
+      <div class="daily-word">
+        <div class="daily-word-label">今日のことば</div>
+        <div class="daily-word-text" id="g-word">"無理に整えなくていい。
+ただ、ここにいるだけでいい。"</div>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <div class="quick-card" onclick="go('breathe')">
+        <div class="quick-icon">🌬️</div>
+        <div class="quick-title">呼吸をほどく</div>
+        <div class="quick-sub">3〜5分 · いつでも</div>
+      </div>
+      <div class="quick-card" onclick="go('aroma')">
+        <div class="quick-icon">🌿</div>
+        <div class="quick-title">今日の香り</div>
+        <div class="quick-sub">時間帯に合わせて</div>
+      </div>
+      <div class="quick-card" onclick="go('note')">
+        <div class="quick-icon">🍃</div>
+        <div class="quick-title">ゆらぎノート</div>
+        <div class="quick-sub">今日の気持ちを</div>
+      </div>
+      <div class="quick-card" onclick="go('concept')">
+        <div class="quick-icon">✨</div>
+        <div class="quick-title">アプリについて</div>
+        <div class="quick-sub">コンセプト全体像</div>
+      </div>
+    </div>
+
+    <div class="sec-title">1日の使い方</div>
+    <div class="card">
+      <div class="scene-tabs">
+        <button class="scene-tab active" onclick="scene(this,'morn')">朝</button>
+        <button class="scene-tab"        onclick="scene(this,'noon')">昼</button>
+        <button class="scene-tab"        onclick="scene(this,'eve')">夜</button>
+      </div>
+
+      <div class="scene-content active" id="scene-morn">
+        <div class="scene-item">
+          <div class="scene-dot"></div>
+          <p><strong style="font-weight:400;color:var(--tx)">起き抜けの5分。</strong> カーテンをそっと開け、朝の光と一緒にゆっくり深呼吸。今日の呼吸プログラムを起動。</p>
+        </div>
+        <div class="scene-item">
+          <div class="scene-dot"></div>
+          <p><strong style="font-weight:400;color:var(--tx)">香りでスタート。</strong> ユーカリやレモンの香りで気持ちよく1日を迎える。「好き」を感じるだけでいい。</p>
+        </div>
+        <div class="scene-item">
+          <div class="scene-dot"></div>
+          <p><strong style="font-weight:400;color:var(--tx)">今日のことば。</strong> 義務でなく、今日の自分に寄り添う静かなことばが届く。</p>
+        </div>
+      </div>
+
+      <div class="scene-content" id="scene-noon">
+        <div class="scene-item">
+          <div class="scene-dot"></div>
+          <p><strong style="font-weight:400;color:var(--tx)">ランチ後の3分。</strong> 食後の揺らぎを感じたら、短い呼吸でそっとリセット。頭と体が少し軽くなる。</p>
+        </div>
+        <div class="scene-item">
+          <div class="scene-dot"></div>
+          <p><strong style="font-weight:400;color:var(--tx)">午後の香り。</strong> ラベンダーやカモミールで気持ちを切り替え。揺らぎを穏やかにほどいていく。</p>
+        </div>
+        <div class="scene-item">
+          <div class="scene-dot"></div>
+          <p><strong style="font-weight:400;color:var(--tx)">ひとことメモ。</strong> 「今日、ほっとしたこと」をひとことだけ。書けない日は絵文字でいい。</p>
+        </div>
+      </div>
+
+      <div class="scene-content" id="scene-eve">
+        <div class="scene-item">
+          <div class="scene-dot"></div>
+          <p><strong style="font-weight:400;color:var(--tx)">入浴前の10分。</strong> サンダルウッドやネロリの香りを灯して、ゆっくり呼吸。一日の緊張が溶けていく。</p>
+        </div>
+        <div class="scene-item">
+          <div class="scene-dot"></div>
+          <p><strong style="font-weight:400;color:var(--tx)">夜のゆらぎノート。</strong> 今日の自分の感覚を優しいことばで残す。「疲れた」でも「穏やかだった」でも。</p>
+        </div>
+        <div class="scene-item">
+          <div class="scene-dot"></div>
+          <p><strong style="font-weight:400;color:var(--tx)">おやすみ呼吸。</strong> 眠りに導く4-4-6呼吸で静かに一日を閉じる。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-sm" style="text-align:center">
+      <div class="label">今週のほどけ記録</div>
+      <div class="streak-dots">
+        <div class="streak-dot on"    title="月"></div>
+        <div class="streak-dot on"    title="火"></div>
+        <div class="streak-dot today" title="水"></div>
+        <div class="streak-dot"       title="木"></div>
+        <div class="streak-dot"       title="金"></div>
+        <div class="streak-dot"       title="土"></div>
+        <div class="streak-dot"       title="日"></div>
+      </div>
+      <p style="font-size:12px;margin-top:4px">今週3日。無理せず、続いています。</p>
+    </div>
+
+    <div style="height:6px"></div>
+  </section>
+
+  <!-- ══════════════ BREATHE ══════════════ -->
+  <section class="screen" id="screen-breathe">
+    <div class="breathe-wrap">
+      <div class="breathe-head">呼吸をほどく</div>
+      <div class="breathe-sub">焦らなくていい。ただ、息と一緒に。</div>
+
+      <div class="presets">
+        <div class="preset active" onclick="setPreset(this,'446',4,4,6,5)">
+          <div class="preset-name">夜のやすらぎ</div>
+          <div class="preset-time">4・4・6 / 5回</div>
+        </div>
+        <div class="preset" onclick="setPreset(this,'44',4,0,4,6)">
+          <div class="preset-name">昼の切り替え</div>
+          <div class="preset-time">4・4 / 6回</div>
+        </div>
+        <div class="preset" onclick="setPreset(this,'478',4,7,8,4)">
+          <div class="preset-name">深いリリース</div>
+          <div class="preset-time">4・7・8 / 4回</div>
+        </div>
+      </div>
+
+      <div class="circle-wrap">
+        <div class="ring ring1"></div>
+        <div class="ring ring2"></div>
+        <div id="breathe-circle">
+          <div class="breathe-phase" id="bp-phase">はじめる</div>
+          <div class="breathe-count-num" id="bp-num"></div>
+        </div>
+      </div>
+
+      <div class="breathe-instr"  id="bp-instr">タップしてはじめる</div>
+      <div class="breathe-remain" id="bp-remain">5回 繰り返します</div>
+
+      <button class="breathe-btn" id="breathe-btn" onclick="toggleBreathe()">はじめる</button>
+    </div>
+  </section>
+
+  <!-- ══════════════ AROMA ══════════════ -->
+  <section class="screen" id="screen-aroma">
+    <div class="aroma-hero-label" id="aroma-label">今夜のおすすめ</div>
+    <div class="aroma-hero-title" id="aroma-title">からだをほどく香り</div>
+    <div class="aroma-list" id="aroma-list"></div>
+
+    <div class="how-card">
+      <div class="how-title">🕯️ ほどけるつかい方</div>
+      <ul class="how-steps">
+        <li class="how-step"><span class="step-num">1</span><span>精油をディフューザーに数滴。または手のひらに1滴たらしてカップする。</span></li>
+        <li class="how-step"><span class="step-num">2</span><span>目を閉じて、鼻からゆっくり吸い込む。香りが広がるのをただ感じる。</span></li>
+        <li class="how-step"><span class="step-num">3</span><span>「好き」か「嫌い」かだけ感じればいい。効果を追いかけなくていい。</span></li>
+      </ul>
+    </div>
+
+    <div class="card card-sm">
+      <h3>触れるケア</h3>
+      <p style="margin-top:8px">精油をキャリアオイルで薄め、足首から膝に向かってやさしくさする。むくみや冷えを感じる夜に。強く押さなくていい——ただ「触れる」だけで十分です。</p>
+    </div>
+
+    <div style="height:6px"></div>
+  </section>
+
+  <!-- ══════════════ NOTE ══════════════ -->
+  <section class="screen" id="screen-note">
+    <div class="note-intro">
+      <div class="sec-title">ゆらぎノート</div>
+      <p>今日の感覚を、言葉にしてみましょう。<br>正しくなくていい。うまくなくていい。</p>
+    </div>
+
+    <div class="card">
+      <div class="label">今、どんな感じ？</div>
+      <div class="feeling-grid">
+        <div class="feeling-btn" onclick="feel(this)"><div class="feeling-em">🌫️</div><div class="feeling-word">もやもや</div></div>
+        <div class="feeling-btn" onclick="feel(this)"><div class="feeling-em">😮‍💨</div><div class="feeling-word">つかれた</div></div>
+        <div class="feeling-btn" onclick="feel(this)"><div class="feeling-em">🌿</div><div class="feeling-word">穏やか</div></div>
+        <div class="feeling-btn" onclick="feel(this)"><div class="feeling-em">☁️</div><div class="feeling-word">ぼんやり</div></div>
+        <div class="feeling-btn" onclick="feel(this)"><div class="feeling-em">✨</div><div class="feeling-word">すっきり</div></div>
+        <div class="feeling-btn" onclick="feel(this)"><div class="feeling-em">🌸</div><div class="feeling-word">やわらか</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="prompt-lbl" id="note-prompt">今日、ほっとした瞬間はありましたか？</div>
+      <textarea id="note-text" placeholder="思い浮かんだことを、そのまま…"></textarea>
+      <button class="save-btn" onclick="saveNote()">今日の気持ちを残す</button>
+    </div>
+
+    <div class="sec-title" style="margin-top:4px">これまでの記録</div>
+    <div id="past-notes">
+      <div class="past-note">
+        <div class="past-date">3月31日</div>
+        <div class="past-em">🌿</div>
+        <div class="past-text">窓を開けたら風が気持ちよかった。それだけで少し楽になった。</div>
+      </div>
+      <div class="past-note">
+        <div class="past-date">3月30日</div>
+        <div class="past-em">😮‍💨</div>
+        <div class="past-text">疲れていたけど、夜のお茶が美味しかった。</div>
+      </div>
+    </div>
+    <div style="height:6px"></div>
+  </section>
+
+  <!-- ══════════════ CONCEPT ══════════════ -->
+  <section class="screen" id="screen-concept">
+
+    <div class="concept-hero">
+      <div class="concept-app-name">ほどけるとき</div>
+      <div class="concept-tagline">
+        40代後半〜60代女性のための<br>
+        「1人時間の質を上げる」アプリ<br><br>
+        <em>整えるのではなく、ほどく。</em>
+      </div>
+    </div>
+
+    <!-- 1. アプリ名 -->
+    <div class="card concept-sec">
+      <div class="concept-sec-title"><span class="concept-sec-num">1</span>アプリ名</div>
+      <h2 style="font-size:24px;letter-spacing:.1em;margin-bottom:10px">ほどけるとき</h2>
+      <p>「整える」という言葉には、どこか義務感が漂います。このアプリは逆。きつく結んだ心と体の糸を、そっとほどいていく時間を届けます。<em style="font-style:normal;color:var(--pri)">Hodokeru Toki</em>——ほどける、とき。</p>
+    </div>
+
+    <!-- 2. コンセプト -->
+    <div class="card concept-sec">
+      <div class="concept-sec-title"><span class="concept-sec-num">2</span>コンセプト説明</div>
+      <p>更年期のゆらぎ、忙しさの波、気づけば自分の時間を後回しにしてきた——そんな女性たちへ。<br><br>
+      頑張らなくていい。数値を見なくていい。ただ、香りを感じて、息をして、気持ちを一言残すだけ。<br><br>
+      <strong style="color:var(--tx);font-weight:400">「今日も少し楽になった」</strong>——それだけでいい。このアプリは、そういう時間を静かに作ります。</p>
+    </div>
+
+    <!-- 3. 主な機能 -->
+    <div class="card concept-sec">
+      <div class="concept-sec-title"><span class="concept-sec-num">3</span>主な機能</div>
+      <ul class="feat-list">
+        <li class="feat-item">
+          <span class="feat-icon">🌬️</span>
+          <div class="feat-body">
+            <div class="feat-title">呼吸ガイド</div>
+            <div class="feat-text">「4-4-6」など時間帯に合わせた呼吸パターンをアニメーションとともに静かにガイド。強要しない、ただ一緒に息をする。</div>
+          </div>
+        </li>
+        <li class="feat-item">
+          <span class="feat-icon">🌿</span>
+          <div class="feat-body">
+            <div class="feat-title">香りカード</div>
+            <div class="feat-text">朝・昼・夜と気分に合わせてアロマを提案。「好き」を感じるだけでいい。押しつけない、やさしい選択肢。</div>
+          </div>
+        </li>
+        <li class="feat-item">
+          <span class="feat-icon">🍃</span>
+          <div class="feat-body">
+            <div class="feat-title">ゆらぎノート</div>
+            <div class="feat-text">数値でなく「言葉」で今日の感覚を残す。書けない日は絵文字だけでもいい。義務にしない設計。</div>
+          </div>
+        </li>
+        <li class="feat-item">
+          <span class="feat-icon">☀️</span>
+          <div class="feat-body">
+            <div class="feat-title">今日のことば</div>
+            <div class="feat-text">毎日、静かで優しいことばが届く。通知は任意。受け取らなくてもいい。</div>
+          </div>
+        </li>
+        <li class="feat-item">
+          <span class="feat-icon">🌱</span>
+          <div class="feat-body">
+            <div class="feat-title">ほどけ記録</div>
+            <div class="feat-text">使った日をそっとドットで記録。ストリークが途切れても責めない。「また来た」でいい。</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 4. UX flow -->
+    <div class="card concept-sec">
+      <div class="concept-sec-title"><span class="concept-sec-num">4</span>ユーザー体験の流れ</div>
+      <div class="flow-step"><span class="flow-num">①</span><div class="flow-text"><span class="flow-bold">起動</span>——時間帯に合わせたあいさつと「今日のことば」が静かに迎える</div></div>
+      <div class="flow-step"><span class="flow-num">②</span><div class="flow-text"><span class="flow-bold">選ぶ</span>——呼吸・香り・ノートから、今の気分で選ぶ。強制動線なし</div></div>
+      <div class="flow-step"><span class="flow-num">③</span><div class="flow-text"><span class="flow-bold">ほどける</span>——呼吸アニメーションに合わせて息をする。香りを嗅ぐ。気持ちを一言残す</div></div>
+      <div class="flow-step"><span class="flow-num">④</span><div class="flow-text"><span class="flow-bold">終わる</span>——完了画面は祝わない。ただ「お疲れさまでした」と静かに言うだけ</div></div>
+      <div class="flow-step"><span class="flow-num">⑤</span><div class="flow-text"><span class="flow-bold">翌日</span>——昨日の記録がそっと残っている。続けても、続かなくてもいい</div></div>
+    </div>
+
+    <!-- 5. 1日の利用シーン -->
+    <div class="card concept-sec">
+      <div class="concept-sec-title"><span class="concept-sec-num">5</span>1日の利用シーン</div>
+      <ul class="feat-list">
+        <li class="feat-item">
+          <span class="feat-icon">🌅</span>
+          <div class="feat-body">
+            <div class="feat-title">朝（5分）</div>
+            <div class="feat-text">起き抜けに呼吸ガイドを起動。ユーカリ・レモンの香りカードで心身を目覚めさせる。「今日のことば」を読む。</div>
+          </div>
+        </li>
+        <li class="feat-item">
+          <span class="feat-icon">☀️</span>
+          <div class="feat-body">
+            <div class="feat-title">昼（3分）</div>
+            <div class="feat-text">ランチ後のゆらぎに、短い呼吸でリセット。ラベンダーの香りカードを見るだけでもいい。</div>
+          </div>
+        </li>
+        <li class="feat-item">
+          <span class="feat-icon">🌙</span>
+          <div class="feat-body">
+            <div class="feat-title">夜（10分）</div>
+            <div class="feat-text">サンダルウッドを灯して4-4-6呼吸。ゆらぎノートに今日の感覚をひとこと。眠りにつく前に「お疲れさまでした」。</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 6. 継続 -->
+    <div class="card concept-sec">
+      <div class="concept-sec-title"><span class="concept-sec-num">6</span>継続したくなる仕組み（心理設計）</div>
+      <ul class="feat-list">
+        <li class="feat-item">
+          <span class="feat-icon">🌱</span>
+          <div class="feat-body">
+            <div class="feat-title">ゼロプレッシャー継続</div>
+            <div class="feat-text">ストリークが途切れても「また来てくれた」と受け入れる。達成感より安心感を優先した設計。</div>
+          </div>
+        </li>
+        <li class="feat-item">
+          <span class="feat-icon">🍵</span>
+          <div class="feat-body">
+            <div class="feat-title">最小単位は1分</div>
+            <div class="feat-text">3分の呼吸でも完結。「ちゃんとやらなきゃ」と思わせない、今日だけでいい設計。</div>
+          </div>
+        </li>
+        <li class="feat-item">
+          <span class="feat-icon">📖</span>
+          <div class="feat-body">
+            <div class="feat-title">過去が財産になる</div>
+            <div class="feat-text">ゆらぎノートが蓄積され、1ヶ月後に「この頃こんな感じだったんだ」と振り返れる喜び。</div>
+          </div>
+        </li>
+        <li class="feat-item">
+          <span class="feat-icon">🌸</span>
+          <div class="feat-body">
+            <div class="feat-title">季節と変わる</div>
+            <div class="feat-text">香りの提案や「今日のことば」が季節・時間帯で変化。飽きない、静かな変化が続きたくさせる。</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 7. 違い -->
+    <div class="card concept-sec">
+      <div class="concept-sec-title"><span class="concept-sec-num">7</span>他の健康アプリとの違い</div>
+      <div class="diff-grid">
+        <div class="diff-col other">
+          <div class="diff-col-title">一般的な健康アプリ</div>
+          <div class="diff-item">📊 歩数・カロリー管理</div>
+          <div class="diff-item">🔔 毎日のリマインダー</div>
+          <div class="diff-item">🏆 達成バッジ</div>
+          <div class="diff-item">📈 スコア・数値化</div>
+          <div class="diff-item">💪 目標設定必須</div>
+        </div>
+        <div class="diff-col ours">
+          <div class="diff-col-title">ほどけるとき</div>
+          <div class="diff-item">🌿 感覚・言葉を大切に</div>
+          <div class="diff-item">🔕 通知は任意</div>
+          <div class="diff-item">🌸 来てくれたことを歓迎</div>
+          <div class="diff-item">☁️ 数値なし</div>
+          <div class="diff-item">🍃 今日だけでいい</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. 収益化 -->
+    <div class="card concept-sec">
+      <div class="concept-sec-title"><span class="concept-sec-num">8</span>収益化アイデア</div>
+      <div class="mono-item">
+        <span class="mono-icon">🌿</span>
+        <div><div class="mono-title">プレミアムプラン（月額制）</div><div class="mono-text">呼吸プログラムの追加、季節の香りガイド、ノートへの写真添付など。押しつけず「欲しくなったら」の設計。</div></div>
+      </div>
+      <div class="mono-item">
+        <span class="mono-icon">📦</span>
+        <div><div class="mono-title">アロマ・ケアグッズのセレクト販売</div><div class="mono-text">アプリ内で提案した香りを実際に購入できる。信頼できる少数のブランドのみ厳選して紹介。</div></div>
+      </div>
+      <div class="mono-item">
+        <span class="mono-icon">📖</span>
+        <div><div class="mono-title">ゆらぎノートの印刷・郵送</div><div class="mono-text">1ヶ月分のノートを小さな冊子として郵送するオプション。思い出として手元に残る、特別な体験。</div></div>
+      </div>
+      <div class="mono-item">
+        <span class="mono-icon">🌸</span>
+        <div><div class="mono-title">季節のギフトボックス</div><div class="mono-text">季節ごとにアロマ・ハーブティー・テキスタイルを同梱したギフトセット。アプリユーザー限定で届ける。</div></div>
+      </div>
+    </div>
+
+    <div style="height:6px"></div>
+  </section>
+
+</div><!-- .app -->
+
+<!-- ── Navigation ── -->
+<nav class="nav">
+  <button class="nav-item active" id="nav-home"    onclick="go('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    ホーム
+  </button>
+  <button class="nav-item" id="nav-breathe" onclick="go('breathe')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12c0-2.2 1.8-4 4-4s4 1.8 4 4-1.8 4-4 4"/></svg>
+    呼吸
+  </button>
+  <button class="nav-item" id="nav-aroma" onclick="go('aroma')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c-4.4 0-8-3.6-8-8 0-5.8 8-14 8-14s8 8.2 8 14c0 4.4-3.6 8-8 8z"/></svg>
+    香り
+  </button>
+  <button class="nav-item" id="nav-note" onclick="go('note')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    ノート
+  </button>
+  <button class="nav-item" id="nav-concept" onclick="go('concept')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    について
+  </button>
+</nav>
+
+<!-- Completion -->
+<div class="completion" id="completion">
+  <div class="completion-em">🌿</div>
+  <div class="completion-title">お疲れさまでした</div>
+  <div class="completion-sub">今日も少し、ほどけましたね。</div>
+  <button class="completion-close" onclick="closeCompletion()">もどる</button>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══ NAVIGATION ══ */
+function go(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  document.getElementById('nav-'    + name).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (name === 'aroma') renderAroma();
+}
+
+/* ══ GREETING ══ */
+const greetings = [
+  { range:[5,10],  time:'朝',   text:'おはようございます。\n今日も、ゆっくりでいいですよ。' },
+  { range:[10,14], time:'午前', text:'少し一息、つきませんか。\n今日のあなたはどんな感じ？' },
+  { range:[14,18], time:'午後', text:'お疲れさまです。\n3分だけ、自分の時間にしませんか。' },
+  { range:[18,21], time:'夕方', text:'お疲れさまでした。\n少し、ほどいてみませんか。' },
+  { range:[21,29], time:'夜',   text:'今日もよく頑張りました。\nゆっくり、眠る準備をしましょう。' },
+];
+function updateGreeting() {
+  const h = new Date().getHours();
+  const g = greetings.find(x => h >= x.range[0] && h < x.range[1]) || greetings[4];
+  document.getElementById('g-time').textContent = g.time;
+  document.getElementById('g-text').textContent = g.text;
+}
+
+const words = [
+  '"無理に整えなくていい。\nただ、ここにいるだけでいい。"',
+  '"今日疲れたのは、それだけ生きたということ。"',
+  '"ゆらぎは弱さじゃない。\n季節が変わるように、変わっていいんです。"',
+  '"自分にやさしくすることは、\n誰かのためにもなる。"',
+  '"完璧じゃなくていい。\n今日の自分を、そのまま受けとめて。"',
+  '"深呼吸ひとつで、世界が少し柔らかくなる。"',
+  '"何もしない時間も、立派な休息。"',
+];
+function updateWord() {
+  document.getElementById('g-word').textContent = words[new Date().getDate() % words.length];
+}
+
+/* ══ SCENE TABS ══ */
+function scene(btn, id) {
+  document.querySelectorAll('.scene-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.scene-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('scene-' + id).classList.add('active');
+}
+
+/* ══ BREATHE ══ */
+let bActive = false, bTimer = null;
+let bPhaseIdx = 0, bCount = 0, bCycles = 0;
+let bPattern = [4,4,6], bNames = ['すって','とめて','はいて'], bTotal = 5;
+
+function setPreset(el, _key, i, h, e, total) {
+  if (bActive) return;
+  document.querySelectorAll('.preset').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  bPattern = h > 0 ? [i, h, e] : [i, e];
+  bNames   = h > 0 ? ['すって','とめて','はいて'] : ['すって','はいて'];
+  bTotal   = total;
+  document.getElementById('bp-remain').textContent = total + '回 繰り返します';
+}
+
+function toggleBreathe() {
+  bActive ? stopBreathe() : startBreathe();
+}
+function startBreathe() {
+  bActive = true; bPhaseIdx = 0; bCount = 0; bCycles = 0;
+  const btn = document.getElementById('breathe-btn');
+  btn.textContent = 'やめる'; btn.classList.add('stop');
+  document.getElementById('bp-instr').textContent = '';
+  nextPhase();
+}
+function nextPhase() {
+  if (!bActive) return;
+  const dur   = bPattern[bPhaseIdx];
+  const name  = bNames[bPhaseIdx];
+  const isIn  = bPhaseIdx === 0;
+  const isEx  = bPhaseIdx === bPattern.length - 1;
+
+  document.getElementById('bp-phase').textContent = name;
+  document.getElementById('bp-instr').textContent = name;
+
+  const circ = document.getElementById('breathe-circle');
+  circ.style.transition = `transform ${dur}s ease-in-out`;
+  if (isIn)      circ.style.transform = 'scale(1.32)';
+  else if (isEx) circ.style.transform = 'scale(1)';
+  // hold: keep current
+
+  let c = dur;
+  document.getElementById('bp-num').textContent = c;
+  const tick = setInterval(() => {
+    c--;
+    document.getElementById('bp-num').textContent = c > 0 ? c : '';
+    if (c <= 0) clearInterval(tick);
+  }, 1000);
+
+  bTimer = setTimeout(() => {
+    clearInterval(tick);
+    if (!bActive) return;
+    bPhaseIdx++;
+    if (bPhaseIdx >= bPattern.length) {
+      bPhaseIdx = 0; bCycles++;
+      const left = bTotal - bCycles;
+      document.getElementById('bp-remain').textContent =
+        left > 0 ? `残り ${left}回` : '完了しました';
+      if (bCycles >= bTotal) { finishBreathe(); return; }
+    }
+    nextPhase();
+  }, dur * 1000);
+}
+function stopBreathe() {
+  bActive = false;
+  clearTimeout(bTimer);
+  resetBreatheUI();
+}
+function finishBreathe() {
+  bActive = false;
+  document.getElementById('bp-phase').textContent = 'おわり';
+  document.getElementById('bp-num').textContent = '';
+  document.getElementById('bp-instr').textContent = 'お疲れさまでした';
+  markToday();
+  setTimeout(showCompletion, 900);
+  const btn = document.getElementById('breathe-btn');
+  btn.textContent = 'はじめる'; btn.classList.remove('stop');
+}
+function resetBreatheUI() {
+  const circ = document.getElementById('breathe-circle');
+  circ.style.transition = 'transform .6s ease-in-out';
+  circ.style.transform  = 'scale(1)';
+  document.getElementById('bp-phase').textContent  = 'はじめる';
+  document.getElementById('bp-num').textContent    = '';
+  document.getElementById('bp-instr').textContent  = 'タップしてはじめる';
+  document.getElementById('bp-remain').textContent = bTotal + '回 繰り返します';
+  const btn = document.getElementById('breathe-btn');
+  btn.textContent = 'はじめる'; btn.classList.remove('stop');
+}
+
+/* ══ AROMA ══ */
+const aromaDB = {
+  morning: {
+    label: '今朝のおすすめ', title: '目覚めをやさしく整える香り',
+    items: [
+      { em:'🌿', name:'ユーカリ', en:'Eucalyptus', desc:'清涼感のある香りが頭をすっきりさせてくれます。鼻の通りを助け、朝の気だるさをやさしく払いのけます。', tags:['さわやか','呼吸を楽に','リフレッシュ'] },
+      { em:'🍋', name:'レモン',   en:'Lemon',      desc:'明るくクリアな柑橘の香りで気持ちが前向きになります。朝の一歩を踏み出すのが少し楽になります。',     tags:['明るい','すっきり','気分転換'] },
+    ]
+  },
+  afternoon: {
+    label: '午後のひとやすみ', title: 'ゆらぎを穏やかにほどく香り',
+    items: [
+      { em:'💜', name:'ラベンダー',   en:'Lavender',   desc:'心に寄り添うような優しい草花の香り。緊張をゆるめ、午後の揺らぎをやわらかく包んでくれます。',          tags:['リラックス','ゆらぎに','定番'] },
+      { em:'🌼', name:'カモミール',   en:'Chamomile',  desc:'ほのかにりんごのような甘さの花の香り。刺激が少なくデリケートな体にもやさしいのが特徴です。',           tags:['やさしい','デリケートに','甘い'] },
+    ]
+  },
+  evening: {
+    label: '今夜のおすすめ', title: 'からだをほどく眠りの香り',
+    items: [
+      { em:'🪵', name:'サンダルウッド', en:'Sandalwood', desc:'深みのある甘い木の香り。心をゆっくり落ち着かせ、深い呼吸を促します。眠りの前に最適です。',         tags:['落ち着く','深い眠り','木の香り'] },
+      { em:'🌸', name:'ネロリ',         en:'Neroli',     desc:'ビターオレンジの花から採れる優雅な香り。更年期の揺らぎに寄り添い、感情を穏やかに整えます。',          tags:['優雅','更年期に','ホルモンケア'] },
+      { em:'🌹', name:'ローズ',         en:'Rose',       desc:'ローズの香りは自分を大切にする気持ちを呼び起こします。1日の終わりに、自分へのやさしさとして。',        tags:['自分を愛でる','女性に','特別な夜'] },
+    ]
+  }
+};
+function renderAroma() {
+  const h = new Date().getHours();
+  const key = h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening';
+  const d = aromaDB[key];
+  document.getElementById('aroma-label').textContent = d.label;
+  document.getElementById('aroma-title').textContent = d.title;
+  document.getElementById('aroma-list').innerHTML = d.items.map(it => `
+    <div class="aroma-card">
+      <div class="aroma-em">${it.em}</div>
+      <div class="aroma-body">
+        <div class="aroma-name">${it.name}</div>
+        <div class="aroma-name-en">${it.en}</div>
+        <div class="aroma-desc">${it.desc}</div>
+        <div class="aroma-tags">${it.tags.map(t=>`<span class="aroma-tag">${t}</span>`).join('')}</div>
+      </div>
+    </div>`).join('');
+}
+
+/* ══ NOTE ══ */
+let pickedEm = '';
+const prompts = [
+  '今日、ほっとした瞬間はありましたか？',
+  'からだはどんな感じですか？重い？軽い？',
+  '今日、自分にやさしくできましたか？',
+  '最近、気になっていることはありますか？',
+  '今日のあなたに、かけたい言葉は？',
+];
+function updatePrompt() {
+  document.getElementById('note-prompt').textContent = prompts[new Date().getDate() % prompts.length];
+}
+function feel(el) {
+  document.querySelectorAll('.feeling-btn').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  pickedEm = el.querySelector('.feeling-em').textContent;
+}
+function saveNote() {
+  const txt = document.getElementById('note-text').value.trim();
+  if (!txt && !pickedEm) { toast('気分か、ひとことを選んでみてください'); return; }
+  const d = new Date();
+  const label = `${d.getMonth()+1}月${d.getDate()}日 今日`;
+  const node = document.createElement('div');
+  node.className = 'past-note';
+  node.innerHTML = `
+    <div class="past-date">${label}</div>
+    <div class="past-em">${pickedEm || '🍃'}</div>
+    <div class="past-text">${txt || '（言葉にならない日もある）'}</div>`;
+  document.getElementById('past-notes').prepend(node);
+  document.getElementById('note-text').value = '';
+  document.querySelectorAll('.feeling-btn').forEach(b => b.classList.remove('on'));
+  pickedEm = '';
+  markToday();
+  setTimeout(showCompletion, 300);
+}
+
+/* ══ STREAK ══ */
+function markToday() {
+  const dots = document.querySelectorAll('.streak-dot');
+  const idx = (new Date().getDay() + 6) % 7; // Mon=0
+  if (dots[idx]) { dots[idx].classList.add('on'); dots[idx].classList.add('today'); }
+  const count = document.querySelectorAll('.streak-dot.on').length;
+  document.getElementById('streak-num').textContent = count;
+}
+
+/* ══ COMPLETION ══ */
+function showCompletion()  { document.getElementById('completion').classList.add('on'); }
+function closeCompletion() { document.getElementById('completion').classList.remove('on'); }
+
+/* ══ TOAST ══ */
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('on');
+  setTimeout(() => el.classList.remove('on'), 2500);
+}
+
+/* ══ INIT ══ */
+updateGreeting();
+updateWord();
+renderAroma();
+updatePrompt();
+setInterval(updateGreeting, 60000);
+</script>
+</body>
+</html>
